@@ -27,7 +27,7 @@ async function Inbox() {
   const chats = await getInbox(supabase);
   return (
     <div className="mx-auto grid w-full max-w-[1000px] gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
-      <section className="flex flex-col gap-3">
+      <section className="flex min-w-0 flex-col gap-3">
         <h1 className="page-title">Messages</h1>
         <InboxList chats={chats} now={currentTime()} />
       </section>
