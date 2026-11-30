@@ -107,6 +107,30 @@ async function Jodi() {
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-bold">
+          Complete profile, no Jodis yet <span className="font-normal text-muted">({plan.missing.length})</span>
+        </h2>
+        <p className="text-sm text-muted">
+          Members with a niche and followers who have never had a Jodi list. New ones get theirs the moment they finish their profile; anyone
+          else here is picked up first in the next run.
+        </p>
+        {plan.missing.length === 0 ? (
+          <p className="card p-5 text-muted">Everyone who can be matched has had a list. 🎉</p>
+        ) : (
+          <ul className="card divide-y text-sm">
+            {plan.missing.map((m) => (
+              <li key={m.handle} className="flex flex-wrap items-center justify-between gap-3 p-3">
+                <Link href={`/${m.handle}`} className="font-medium hover:underline">
+                  {m.name ?? m.handle} <span className="font-normal text-muted">({compactNumber(m.followers)})</span>
+                </Link>
+                <span className="text-muted">{m.reason}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-bold">
           New members&apos; first Jodis tonight <span className="font-normal text-muted">({plan.starters.length})</span>
         </h2>
         <p className="text-sm text-muted">

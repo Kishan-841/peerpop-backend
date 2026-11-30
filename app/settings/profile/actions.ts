@@ -2,6 +2,7 @@
 
 import { refresh } from "next/cache";
 import { isOwnAvatarPath } from "@/lib/profile/avatar";
+import { firstJodisSoon } from "@/lib/jodi/first";
 import { requireUser } from "@/lib/profile/data";
 import { RESERVED_HANDLES } from "@/lib/profile/handle";
 import { saveLinks } from "@/lib/profile/save-links";
@@ -25,6 +26,7 @@ export async function saveProfile(_prev: FormState, form: FormData): Promise<For
   if (isUniqueViolation(error)) return { errors: HANDLE_TAKEN };
   if (error) return { message: "Couldn't save. Please try again." };
   refresh();
+  firstJodisSoon(user.id);
   return { ok: true, message: "Profile saved." };
 }
 
@@ -63,6 +65,7 @@ export async function saveProfileLinks(_prev: FormState, form: FormData): Promis
   const error = await saveLinks(supabase, user.id, result.data);
   if (error) return { message: "Couldn't save your links. Please try again." };
   refresh();
+  firstJodisSoon(user.id);
   return { ok: true, message: "Links saved." };
 }
 

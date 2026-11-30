@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isMatchable, jodiOfferMessage, lockedJodiMessage, pairKey, pickJodiOffers, pickStarterJodis, starterJodiMessage, type JodiCandidate } from "./match";
+import { hasJodiFit, isMatchable, jodiOfferMessage, lockedJodiMessage, pairKey, pickJodiOffers, pickStarterJodis, starterJodiMessage, type JodiCandidate } from "./match";
 
 const p = (id: string, o: Partial<JodiCandidate> = {}): JodiCandidate => ({
   id,
@@ -116,5 +116,18 @@ describe("locked Jodis", () => {
     expect(text).toContain("Riya, 3 creators your size are waiting 🔒");
     expect(text).toContain("www.peerpop.in/jodi/unlock");
     expect(text).toContain("– Team Peerpop");
+  });
+});
+
+describe("members who never had a list", () => {
+  it("go first, so the people they fit aren't used up by others", () => {
+    const many = [p("old1", { connections: 0 }), p("old2", { connections: 0 }), p("new", { connections: 5 }), p("x"), p("y")];
+    const offers = pickJodiOffers(many, { ...none, maxPairs: 1, first: new Set(["new"]) });
+    expect(offers[0].to.id).toBe("new");
+  });
+  it("hasJodiFit tells whether anyone still fits", () => {
+    expect(hasJodiFit(p("a"), [p("a"), p("b")], new Set())).toBe(true);
+    expect(hasJodiFit(p("a"), [p("b")], new Set([pairKey("a", "b")]))).toBe(false);
+    expect(hasJodiFit(p("a", { followers: 100000 }), [p("b")], new Set())).toBe(false);
   });
 });

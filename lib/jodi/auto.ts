@@ -5,7 +5,7 @@ import { personalise, WELCOME_TEXT } from "@/lib/admin/broadcast";
 import { canSendChat, recentChats } from "@/lib/admin/chat-cap";
 import { officialSender } from "@/lib/admin/official";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { isMatchable, jodiOfferMessage, lockedJodiMessage, pairKey, pickJodiOffers, pickStarterJodis, starterJodiMessage, type JodiCandidate, type JodiOffer } from "./match";
+import { hasJodiFit, isMatchable, jodiOfferMessage, lockedJodiMessage, pairKey, pickJodiOffers, pickStarterJodis, starterJodiMessage, type JodiCandidate, type JodiOffer } from "./match";
 
 const DAY = 24 * 60 * 60 * 1000;
 /** Members who get a Jodi list each run (twice a day), so replies stay easy to follow. */
@@ -24,6 +24,8 @@ export const STARTER_JODI_ON = true;
 export const INSTANT_WELCOME_ON = true;
 /** Jodis in a new member's first message. */
 const STARTER_OPTIONS = 3;
+/** Wait after sign-up before the twice-daily run picks someone up, so the instant welcome goes first. */
+const SETTLE_MS = 60 * 60 * 1000;
 /** Members who haven't signed in for this long are skipped. */
 const ACTIVE_DAYS = 30;
 /** Only members who joined on or after this date get a Jodi; null means everyone. */
@@ -43,10 +45,15 @@ export type JodiPlan = {
   stats: { suggested: number; connected: number; requested: number };
   /** Members held back from a list this run because they hit the weekly chat limit. */
   capped: number;
+  /** Members with a niche and followers who still never got a list, and why. */
+  missing: { name: string | null; handle: string; followers: number; reason: string }[];
 };
 
-/** Works out the next run's Jodi lists without sending anything. `newIds` are tonight's welcome recipients. */
-export async function planJodis(now: number, newIds?: string[]): Promise<JodiPlan> {
+/**
+ * Works out the next run's Jodi lists without sending anything. `newIds` are tonight's welcome recipients.
+ * With `only`, plans just that one member's list (right after they complete their profile).
+ */
+export async function planJodis(now: number, newIds?: string[], only?: string): Promise<JodiPlan> {
   const db = createAdminClient();
   const [official, { users }, rows, cities, links, blocks, past] = await Promise.all([
     officialSender(db),
@@ -81,15 +88,15 @@ export async function planJodis(now: number, newIds?: string[]): Promise<JodiPla
       .flatMap((s) => (Date.parse(s.created_at) < LISTS_FROM ? [s.user_a as string, s.user_b as string] : [s.user_a as string])),
   );
 
+  const isActive = (u: (typeof users)[number]) => !!u.lastSeen && now - Date.parse(u.lastSeen) < ACTIVE_DAYS * DAY;
   const people: JodiCandidate[] = users
     .filter(
       (u) =>
         u.id !== official.id &&
         !official.blocked.has(u.id) &&
         !!u.handle &&
-        now - Date.parse(u.joined) > DAY &&
-        !!u.lastSeen &&
-        now - Date.parse(u.lastSeen) < ACTIVE_DAYS * DAY &&
+        // The member who just completed their profile is always in, however new.
+        (u.id === only || (now - Date.parse(u.joined) > SETTLE_MS && isActive(u))) &&
         (!JODI_ONLY_JOINED_AFTER || Date.parse(u.joined) >= Date.parse(JODI_ONLY_JOINED_AFTER)) &&
         stats.has(u.id),
     )
@@ -110,8 +117,19 @@ export async function planJodis(now: number, newIds?: string[]): Promise<JodiPla
 
   // The weekly limit on Peerpop chats: people at it wait for next week's list.
   const chats = official.id ? await recentChats(db, official.id, now) : new Map<string, number>();
-  const capped = people.filter((p) => !busy.has(p.id) && !canSendChat(chats.get(p.id) ?? 0, "list")).map((p) => p.id);
-  const offers = pickJodiOffers(people, { busy: new Set([...busy, ...capped]), avoid, maxPairs: JODI_PER_DAY, perPerson: JODI_OPTIONS, maxShown: MAX_SHOWN }).map((offer) => ({
+  // Anyone who was ever sent a list (or, before lists, was in a pair).
+  const listed = new Set((past.data ?? []).flatMap((s) => (Date.parse(s.created_at) < LISTS_FROM ? [s.user_a as string, s.user_b as string] : [s.user_a as string])));
+  // A member's first ever list always goes out, like the welcome; later lists respect the limit.
+  const capped = people.filter((p) => listed.has(p.id) && !busy.has(p.id) && !canSendChat(chats.get(p.id) ?? 0, "list")).map((p) => p.id);
+  const notMe = only ? people.filter((p) => p.id !== only).map((p) => p.id) : [];
+  const offers = pickJodiOffers(people, {
+    busy: new Set([...busy, ...capped, ...notMe]),
+    avoid,
+    maxPairs: JODI_PER_DAY,
+    perPerson: JODI_OPTIONS,
+    maxShown: MAX_SHOWN,
+    first: new Set(people.filter((p) => !listed.has(p.id)).map((p) => p.id)),
+  }).map((offer) => ({
     ...offer,
     message: jodiOfferMessage(offer),
   }));
@@ -147,9 +165,31 @@ export async function planJodis(now: number, newIds?: string[]): Promise<JodiPla
   const fresh: JodiCandidate = { id: "sample", name: "Riya", handle: "riya", city: null, cityName: null, niches: [], followers: 0, connections: 0, joined: new Date(now).toISOString() };
   const sampleOffer = firstJodis(fresh);
   const handle = new Map(users.map((u) => [u.id, u.handle ?? u.name ?? "?"]));
+  // Safety check: complete members who never got a list, and what's holding each one back.
+  const inRun = new Set(offers.map((o) => o.to.id));
+  const peopleById = new Map(people.map((p) => [p.id, p]));
+  const missing = users
+    .filter((u) => u.id !== official.id && !official.blocked.has(u.id) && !!u.handle && !listed.has(u.id) && !inRun.has(u.id))
+    .map((u) => ({ u, me: peopleById.get(u.id) ?? asCandidate(u.id) }))
+    .filter((x): x is { u: (typeof users)[number]; me: JodiCandidate } => !!x.me && isMatchable(x.me))
+    .map(({ u, me }) => ({
+      name: me.name,
+      handle: me.handle,
+      followers: me.followers,
+      reason: !stats.has(u.id)
+        ? "Profile is private (not in search)"
+        : now - Date.parse(u.joined) <= SETTLE_MS
+          ? "Just joined, gets them in a moment"
+          : !isActive(u)
+            ? `Not signed in for ${ACTIVE_DAYS} days`
+            : !hasJodiFit(me, people, avoid)
+                ? "No creator within 3x their size with a matching niche yet"
+                : `Next run (max ${JODI_PER_DAY} members per run)`,
+    }));
   return {
     ready,
     offers,
+    missing,
     stats: jodiStats,
     capped: capped.length,
     starters,
@@ -187,6 +227,33 @@ export async function sendAutoJodis(now: number): Promise<number> {
     else sent++;
   }
   return sent;
+}
+
+/**
+ * The moment a member's profile has a niche and followers: their first Jodi list, if they never had one.
+ * Safe to call after any profile save; it does nothing for members who already had a list.
+ */
+export async function sendFirstJodiList(userId: string, now: number): Promise<boolean> {
+  const db = createAdminClient();
+  const [{ count, error }, { data: me }] = await Promise.all([
+    db.from("jodi_suggestions").select("id", { count: "exact", head: true }).eq("user_a", userId),
+    db.from("creator_search_rows").select("niches, max_followers").eq("user_id", userId).maybeSingle(),
+  ]);
+  if (error || count !== 0) return false;
+  if (!me || !isMatchable({ niches: (me.niches as string[] | null) ?? [], followers: Number(me.max_followers ?? 0) })) return false;
+  const plan = await planJodis(now, [], userId);
+  const offer = plan.offers.find((o) => o.to.id === userId);
+  if (!plan.ready || !offer) return false;
+  const official = await officialSender(db);
+  if (!official.id) return false;
+  const { error: saveError } = await db.from("jodi_suggestions").insert(offer.options.map((o) => ({ user_a: userId, user_b: o.b.id })));
+  if (saveError) {
+    console.error("first jodi save", saveError);
+    return false;
+  }
+  const { error: msgError } = await db.from("messages").insert({ sender_id: official.id, recipient_id: userId, body: offer.message });
+  if (msgError) console.error("first jodi message", msgError);
+  return !msgError;
 }
 
 /** A new member's first Jodis, worked out before their welcome goes out. */
