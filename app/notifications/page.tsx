@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Check, Handshake, Heart, LayoutGrid, Megaphone, MessageCircle, Sparkles, UserPlus } from "lucide-react";
+import { Check, Heart, LayoutGrid, Megaphone, MessageCircle, Sparkles, UserPlus } from "lucide-react";
+import { CollabIcon } from "@/components/brand-icons";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Avatar } from "@/components/avatar";
@@ -31,10 +32,10 @@ type Notification = {
 
 type Actor = { user_id: string; handle: string; display_name: string; photo_path: string | null };
 
-const KIND_ICON: Record<Notification["kind"], { icon: typeof Heart; tone: string }> = {
+const KIND_ICON: Record<Notification["kind"], { icon: React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>; tone: string }> = {
   connection_request: { icon: UserPlus, tone: "bg-brand" },
   connection_accepted: { icon: Check, tone: "bg-emerald-500" },
-  collab_interest: { icon: Handshake, tone: "bg-amber-500" },
+  collab_interest: { icon: CollabIcon, tone: "bg-amber-500" },
   collab_accepted: { icon: Check, tone: "bg-emerald-500" },
   post_like: { icon: Heart, tone: "bg-rose-500" },
   post_comment: { icon: MessageCircle, tone: "bg-sky-500" },

@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { readBasics, saveBasics } from "@/lib/jodi/basics";
+import { firstJodisSoon } from "@/lib/jodi/first";
 import { requireUser } from "@/lib/profile/data";
 import type { FormState } from "@/lib/profile/types";
 
@@ -12,5 +13,6 @@ export async function unlockJodis(_prev: FormState, form: FormData): Promise<For
   if (!read.ok) return { message: read.message };
   const error = await saveBasics(user.id, read.data);
   if (error) return { message: error };
+  firstJodisSoon(user.id);
   redirect("/home?unlocked=1");
 }

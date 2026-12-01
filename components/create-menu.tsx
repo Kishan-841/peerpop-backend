@@ -1,6 +1,7 @@
 "use client";
 
-import { Handshake, LayoutGrid, PenLine, Plus } from "lucide-react";
+import { LayoutGrid, PenLine, Plus } from "lucide-react";
+import { CollabIcon } from "./brand-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dropdown } from "./dropdown";
@@ -44,7 +45,7 @@ export function CreateMenu() {
           <PenLine size={20} className="text-brand-ink" /> Post an update
         </Link>
         <Link href="/collabs/new" className={item}>
-          <Handshake size={20} className="text-brand-ink" /> Start a collab
+          <CollabIcon size={20} className="text-brand-ink" /> Start a collab
         </Link>
         <Link href="/groups/new" className={item}>
           <LayoutGrid size={20} className="text-brand-ink" /> Create a group

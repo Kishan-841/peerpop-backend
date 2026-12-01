@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { firstJodisSoon } from "@/lib/jodi/first";
 import { requireUser } from "@/lib/profile/data";
 import type { FormState } from "@/lib/profile/types";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -42,7 +43,10 @@ export async function checkYouTubeVerification(): Promise<FormState> {
   const { user } = await requireUser("/settings/profile");
   try {
     const result = await checkVerification(user.id);
-    if (result.ok) refresh();
+    if (result.ok) {
+      refresh();
+      firstJodisSoon(user.id);
+    }
     return result;
   } catch (err) {
     console.error("checkYouTubeVerification", err);

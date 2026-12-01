@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { notFound } from "next/navigation";
 import { isConfirmedAdmin } from "@/lib/admin/access";
 import { readBasics, saveBasics } from "@/lib/jodi/basics";
+import { firstJodisSoon } from "@/lib/jodi/first";
 import type { FormState } from "@/lib/profile/types";
 import { createClient } from "@/lib/supabase/server";
 
@@ -19,5 +20,6 @@ export async function setMemberBasics(_prev: FormState, form: FormData): Promise
   const error = await saveBasics(id, read.data);
   if (error) return { message: error };
   refresh();
-  return { ok: true, message: "Saved. They'll get Jodis in the next run." };
+  firstJodisSoon(id);
+  return { ok: true, message: "Saved. If they never had Jodis, their list goes out now." };
 }

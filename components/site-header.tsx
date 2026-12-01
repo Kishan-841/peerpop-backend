@@ -1,6 +1,5 @@
 import {
   Bell,
-  Handshake,
   House,
   KeyRound,
   LayoutGrid,
@@ -11,6 +10,7 @@ import {
   User,
   Users,
 } from "lucide-react";
+import { CollabIcon } from "./brand-icons";
 import Link from "next/link";
 import { Suspense } from "react";
 import { isAdminEmail } from "@/lib/admin/access";
@@ -153,7 +153,7 @@ function SignedIn({
           <Search size={17} /> Creators
         </NavLink>
         <NavLink href="/collabs">
-          <Handshake size={17} /> Collabs
+          <CollabIcon size={17} /> Collabs
         </NavLink>
         <NavLink href="/groups">
           <LayoutGrid size={17} /> Groups
@@ -245,7 +245,7 @@ function SignedIn({
             Creators
           </NavLink>
           <CreateMenu />
-          <NavLink href="/collabs" variant="tab" icon={<Handshake size={22} />}>
+          <NavLink href="/collabs" variant="tab" icon={<CollabIcon size={22} />}>
             Collabs
           </NavLink>
           <NavLink
