@@ -1,4 +1,5 @@
-import { Handshake, LayoutGrid, MapPin, MessageCircle, Pencil, Users } from "lucide-react";
+import { LayoutGrid, MapPin, MessageCircle, Pencil, Users } from "lucide-react";
+import { CollabIcon } from "./brand-icons";
 import Link from "next/link";
 import { CITIES, NICHES, SKILLS, labelFor } from "@/lib/catalog";
 import type { PlatformAccount, Profile } from "@/lib/profile/types";
@@ -22,7 +23,7 @@ export function ProfileSummary({
     { href: "/messages", icon: MessageCircle, label: "Messages" },
     { href: "/network", icon: Users, label: "My network" },
     { href: "/groups", icon: LayoutGrid, label: "Groups" },
-    { href: "/collabs?mine=1", icon: Handshake, label: "My collabs" },
+    { href: "/collabs?mine=1", icon: CollabIcon, label: "My collabs" },
   ];
   return (
     <aside className="sticky top-24 hidden flex-col gap-4 lg:flex">

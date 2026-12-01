@@ -1,4 +1,5 @@
-import { ArrowRight, Check, Handshake, MapPin, Plus } from "lucide-react";
+import { ArrowRight, Check, MapPin, Plus } from "lucide-react";
+import { CollabIcon } from "./brand-icons";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CITIES, SKILLS, labelFor } from "@/lib/catalog";
@@ -112,7 +113,7 @@ export function HomeRail({ steps, collabs, people, jodi }: { steps: StarterSteps
               <li key={c.id}>
                 <Link href={`/collabs/${c.id}`} className="-mx-2 flex items-start gap-3 rounded-xl p-2 transition hover:bg-sunken">
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-ink">
-                    <Handshake size={16} />
+                    <CollabIcon size={16} />
                   </span>
                   <span className="min-w-0">
                     <span className="line-clamp-2 text-sm leading-snug font-semibold">{c.title}</span>

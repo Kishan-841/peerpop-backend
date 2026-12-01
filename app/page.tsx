@@ -1,4 +1,5 @@
-import { ArrowRight, BadgeCheck, Bell, Check, ChevronDown, Handshake, Lock, MapPin, Search, UserPlus } from "lucide-react";
+import { ArrowRight, BadgeCheck, Bell, Check, ChevronDown, Lock, MapPin, Search, UserPlus } from "lucide-react";
+import { CollabIcon } from "@/components/brand-icons";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -216,7 +217,7 @@ function CollabMock() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 rounded-3xl border-2 border-ink bg-pop-yellow/40 p-5">
         <p className="flex items-center gap-2 text-xs font-bold tracking-wide uppercase">
-          <Handshake size={15} /> Collab call
+          <CollabIcon size={15} /> Collab call
         </p>
         <p className="text-xl leading-snug font-semibold tracking-tight">Looking for a Marathi anchor for a food series</p>
         <div className="flex flex-wrap gap-1.5">
