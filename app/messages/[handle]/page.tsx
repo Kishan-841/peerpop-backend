@@ -41,7 +41,7 @@ async function Chat({ params }: Pick<PageProps<"/messages/[handle]">, "params">)
   ]);
 
   return (
-    <div className="mx-auto grid w-full max-w-[1000px] gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="mx-auto grid w-full max-w-[1000px] grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
       <section className="hidden flex-col gap-3 lg:flex">
         <h1 className="page-title">Messages</h1>
         <InboxList chats={chats} active={other.handle} now={currentTime()} />

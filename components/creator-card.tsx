@@ -45,20 +45,20 @@ export function CreatorCard({ row, viewer }: { row: CreatorRow; viewer: Connecti
           </span>
         )}
         <span
-          className={`absolute inset-x-0 bottom-0 px-3.5 pt-12 pb-3 ${photo ? "bg-gradient-to-t from-black/75 via-black/30 to-transparent text-white" : "text-ink"}`}
+          className={`absolute inset-x-0 bottom-0 px-3.5 pt-12 pb-3 ${photo ? "bg-gradient-to-t from-black/80 via-black/45 to-transparent text-white" : "text-ink"}`}
         >
           <span className="flex items-center gap-1 font-bold">
             <span className="truncate">{row.display_name}</span>
             {row.has_verified && <BadgeCheck size={16} className="shrink-0" aria-label="Verified YouTube channel" />}
           </span>
-          <span className={`flex items-center gap-1 text-xs ${photo ? "text-white/85" : "text-ink/70"}`}>
+          <span className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs ${photo ? "text-white/90" : "text-ink/70"}`}>
             {row.city_slug && (
-              <>
-                <MapPin size={12} /> {labelFor(CITIES, row.city_slug)}
-              </>
+              <span className="flex min-w-0 items-center gap-1">
+                <MapPin size={12} className="shrink-0" /> <span className="truncate">{labelFor(CITIES, row.city_slug)}</span>
+              </span>
             )}
             {followers && (
-              <span className="ml-auto font-semibold">
+              <span className="font-semibold whitespace-nowrap">
                 {followers} {row.max_followers_verified ? "subs" : "followers"}
               </span>
             )}
