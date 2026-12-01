@@ -5,7 +5,7 @@ import { InstagramIcon, YouTubeIcon } from "./brand-icons";
 
 const STYLE = {
   instagram: { name: "Instagram", Icon: InstagramIcon, className: "bg-gradient-to-br from-amber-400 via-pink-500 to-violet-600 text-white" },
-  youtube: { name: "YouTube", Icon: YouTubeIcon, className: "bg-red-600 text-white" },
+  youtube: { name: "YouTube", Icon: YouTubeIcon, className: "bg-[#FF0000] text-white" },
 } as const;
 
 /**
