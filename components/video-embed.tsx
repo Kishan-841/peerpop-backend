@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { ProfileVideo } from "@/lib/profile/types";
 import { embedUrl } from "@/lib/videos/parse";
 
@@ -20,6 +20,18 @@ const TILES = {
  */
 export function VideoEmbed({ video, compact = false }: { video: ProfileVideo; compact?: boolean }) {
   const [playing, setPlaying] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+  // Next.js keeps pages you leave alive in the background (hidden, not removed), so a started
+  // video would keep playing on the next page, e.g. on Creators. When this video is hidden,
+  // stop the player and go back to the thumbnail; it only plays again when tapped.
+  useLayoutEffect(() => {
+    if (!playing) return;
+    const el = frame.current;
+    return () => {
+      if (el) el.src = "about:blank";
+      setPlaying(false);
+    };
+  }, [playing]);
   const label = video.title ?? NAMES[video.platform];
   const player = embedUrl(video.platform, video.external_id);
 
@@ -72,6 +84,7 @@ export function VideoEmbed({ video, compact = false }: { video: ProfileVideo; co
   if (playing) {
     return (
       <iframe
+        ref={frame}
         className="aspect-video w-full rounded-xl"
         src={player ?? undefined}
         title={label}
