@@ -338,7 +338,7 @@ function headlineStats(platforms: PlatformAccount[]): [string, string, boolean][
 }
 
 const PLATFORM_STYLE = {
-  youtube: { name: "YouTube", icon: "bg-[#FF0000]", Glyph: YouTubeIcon },
+  youtube: { name: "YouTube", icon: "border border-line bg-white", Glyph: (p: { size: number }) => <YouTubeIcon color size={p.size + 4} /> },
   instagram: { name: "Instagram", icon: "bg-gradient-to-br from-amber-400 via-pink-500 to-violet-600", Glyph: InstagramIcon },
 } as const;
 

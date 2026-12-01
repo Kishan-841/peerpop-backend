@@ -32,10 +32,11 @@ export function YouTubeIcon({ size = 16, color = false }: { size?: number; color
   );
 }
 
-/** Peerpop's collab icon: two circles meeting, like two audiences coming together ("Ek reel. Do audience"). */
+/** Peerpop's collab icon: two audiences overlapping, the shared part filled ("Ek reel. Do audience"). */
 export function CollabIcon({ size = 20, strokeWidth = 2, className }: { size?: number; strokeWidth?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} className={className} aria-hidden>
+      <path d="M12 6.52A6.5 6.5 0 0 1 12 17.48A6.5 6.5 0 0 1 12 6.52Z" fill="currentColor" stroke="none" />
       <circle cx="8.5" cy="12" r="6.5" />
       <circle cx="15.5" cy="12" r="6.5" />
     </svg>
