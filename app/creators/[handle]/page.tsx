@@ -135,7 +135,7 @@ async function Creator({ params, searchParams }: PageProps<"/creators/[handle]">
               {profile.skills.map((s, i) => (
                 <span
                   key={s}
-                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-ink ${["bg-pop-yellow/60", "bg-pop-sky/60", "bg-pop-mint/60", "bg-pop-coral/45", "bg-pop-lilac/80"][i % 5]}`}
+                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-ink ${["bg-pop-yellow/60", "bg-pop-sky/60", "bg-pop-mint/60", "bg-pop-pink/45", "bg-pop-lilac/80"][i % 5]}`}
                 >
                   {labelFor(SKILLS, s)}
                 </span>

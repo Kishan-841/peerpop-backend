@@ -341,7 +341,7 @@ export function LoginForm({ next }: { next: string }) {
   return (
     <div className="flex flex-col gap-6">
       <GoogleButton next={next} onError={setError} />
-      <div className="flex items-center gap-3 text-xs font-medium tracking-wide text-muted uppercase">
+      <div className="flex items-center gap-3 text-xs font-medium text-muted">
         <span className="h-px flex-1 bg-line" />
         or
         <span className="h-px flex-1 bg-line" />
