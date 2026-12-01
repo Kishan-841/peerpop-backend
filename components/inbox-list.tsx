@@ -101,13 +101,13 @@ function GroupedChats({ chats, active, now }: { chats: Chat[]; active?: string; 
     <div className="flex flex-col gap-2">
       {replies.length > 0 && (
         <>
-          <p className="px-3 text-xs font-bold tracking-wide text-brand-ink uppercase">Replies for you · {replies.length}</p>
+          <p className="px-3 text-xs font-bold text-brand-ink">Replies for you · {replies.length}</p>
           <ChatRows chats={replies} active={active} now={now} reply />
         </>
       )}
       {rest.length > 0 && (
         <>
-          {replies.length > 0 && <p className="mt-2 px-3 text-xs font-bold tracking-wide text-muted uppercase">Waiting for their reply</p>}
+          {replies.length > 0 && <p className="mt-2 px-3 text-xs font-bold text-muted">Waiting for their reply</p>}
           <ChatRows chats={rest} active={active} now={now} />
         </>
       )}

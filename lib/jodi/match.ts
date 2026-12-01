@@ -60,6 +60,11 @@ function fit(a: JodiCandidate, b: JodiCandidate) {
   return { score, pair: { a, b, shared, related, sameCity, differentCity } };
 }
 
+/** Whether anyone in the pool fits this member (similar size, matching or related niche). */
+export function hasJodiFit(me: JodiCandidate, pool: JodiCandidate[], avoid: Set<string>) {
+  return pool.some((b) => b.id !== me.id && b.niches.length > 0 && b.followers > 0 && !avoid.has(pairKey(me.id, b.id)) && fit(me, b) !== null);
+}
+
 export type JodiOffer = { to: JodiCandidate; options: JodiPair[] };
 
 /**
@@ -68,11 +73,16 @@ export type JodiOffer = { to: JodiCandidate; options: JodiPair[] };
  * an option, even if they got their own list recently, but nobody is shown more than
  * `maxShown` times a night, and the same two people are never suggested to each other twice.
  */
-export function pickJodiOffers(people: JodiCandidate[], rules: JodiRules & { perPerson: number; maxShown: number }): JodiOffer[] {
+export function pickJodiOffers(
+  people: JodiCandidate[],
+  rules: JodiRules & { perPerson: number; maxShown: number; first?: Set<string> },
+): JodiOffer[] {
   const pool = people.filter((p) => p.niches.length > 0 && p.followers > 0);
+  const waitedLonger = (p: JodiCandidate) => (rules.first?.has(p.id) ? 0 : 1);
   const queue = pool
     .filter((p) => !rules.busy.has(p.id))
-    .sort((x, y) => x.connections - y.connections || Date.parse(y.joined) - Date.parse(x.joined));
+    // Members who never had a list go first, then those with the fewest connections.
+    .sort((x, y) => waitedLonger(x) - waitedLonger(y) || x.connections - y.connections || Date.parse(y.joined) - Date.parse(x.joined));
   const shown = new Map<string, number>();
   const told = new Set<string>();
   const offers: JodiOffer[] = [];

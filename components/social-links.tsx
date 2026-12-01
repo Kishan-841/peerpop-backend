@@ -1,30 +1,11 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import type { PlatformAccount } from "@/lib/profile/types";
-
-// lucide-react has no brand icons, so these are drawn here.
-function InstagramIcon({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden>
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function YouTubeIcon({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
-      <rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" />
-      <path d="M10 9.2v5.6l4.8-2.8z" fill="#fff" />
-    </svg>
-  );
-}
+import { InstagramIcon, YouTubeIcon } from "./brand-icons";
 
 const STYLE = {
   instagram: { name: "Instagram", Icon: InstagramIcon, className: "bg-gradient-to-br from-amber-400 via-pink-500 to-violet-600 text-white" },
-  youtube: { name: "YouTube", Icon: YouTubeIcon, className: "bg-red-600 text-white" },
+  youtube: { name: "YouTube", Icon: (p: { size: number }) => <YouTubeIcon color size={p.size + 2} />, className: "border border-line bg-white text-[#0F0F0F]" },
 } as const;
 
 /**

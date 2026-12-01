@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { BadgeCheck, ChevronRight, Flag, Handshake, ImagePlus, Lock, MapPin, MessageCircle, MoreHorizontal, Pencil, Plus, Users } from "lucide-react";
+import { BadgeCheck, ChevronRight, Flag, ImagePlus, Lock, MapPin, MessageCircle, MoreHorizontal, Pencil, Plus, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ProfileLink } from "@/components/profile-link";
+import { CollabIcon, InstagramIcon, YouTubeIcon } from "@/components/brand-icons";
 import { SocialLinks } from "@/components/social-links";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -134,7 +135,7 @@ async function Creator({ params, searchParams }: PageProps<"/creators/[handle]">
               {profile.skills.map((s, i) => (
                 <span
                   key={s}
-                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-ink ${["bg-pop-yellow/60", "bg-pop-sky/60", "bg-pop-mint/60", "bg-pop-coral/45", "bg-pop-lilac/80"][i % 5]}`}
+                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-ink ${["bg-pop-yellow/60", "bg-pop-sky/60", "bg-pop-mint/60", "bg-pop-pink/45", "bg-pop-lilac/80"][i % 5]}`}
                 >
                   {labelFor(SKILLS, s)}
                 </span>
@@ -290,7 +291,7 @@ async function Creator({ params, searchParams }: PageProps<"/creators/[handle]">
           {collabs.map((c) => (
             <Link key={c.id} href={`/collabs/${c.id}`} className="card-link flex items-center gap-3 p-4">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-ink">
-                <Handshake size={20} />
+                <CollabIcon size={20} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{c.title}</span>
@@ -337,8 +338,8 @@ function headlineStats(platforms: PlatformAccount[]): [string, string, boolean][
 }
 
 const PLATFORM_STYLE = {
-  youtube: { name: "YouTube", icon: "bg-red-600", glyph: "▶" },
-  instagram: { name: "Instagram", icon: "bg-gradient-to-br from-amber-400 via-pink-500 to-violet-600", glyph: "◎" },
+  youtube: { name: "YouTube", icon: "border border-line bg-white", Glyph: (p: { size: number }) => <YouTubeIcon color size={p.size + 4} /> },
+  instagram: { name: "Instagram", icon: "bg-gradient-to-br from-amber-400 via-pink-500 to-violet-600", Glyph: InstagramIcon },
 } as const;
 
 function PlatformCard({ account }: { account: PlatformAccount }) {
@@ -348,7 +349,9 @@ function PlatformCard({ account }: { account: PlatformAccount }) {
   return (
     <a href={account.url ?? "#"} target="_blank" rel="noreferrer" className="card-link flex flex-col gap-3 p-5">
       <span className="flex items-center gap-3">
-        <span className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm text-white ${style.icon}`}>{style.glyph}</span>
+        <span className={`flex h-10 w-10 items-center justify-center rounded-xl text-white ${style.icon}`}>
+          <style.Glyph size={20} />
+        </span>
         <span className="min-w-0 flex-1">
           <span className="block font-bold">{style.name}</span>
           <span className="block truncate text-xs text-muted">{account.handle ?? account.url?.replace(/^https:\/\/(www\.)?/, "")}</span>
