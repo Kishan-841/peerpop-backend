@@ -368,12 +368,12 @@ function PlatformCard({ account }: { account: PlatformAccount }) {
       {!verified && followers && (
         <div className="grid grid-cols-2 gap-2 text-sm">
           <div className="rounded-xl bg-sunken px-3 py-2.5">
-            <p className="text-[11px] font-medium text-muted">Followers</p>
+            <p className="text-xs font-medium text-muted">Followers</p>
             <p className="font-bold">{followers}</p>
           </div>
           {account.self_avg_views !== null && (
             <div className="rounded-xl bg-sunken px-3 py-2.5">
-              <p className="text-[11px] font-medium text-muted">Avg views</p>
+              <p className="text-xs font-medium text-muted">Avg views</p>
               <p className="font-bold">{compactNumber(account.self_avg_views)}</p>
             </div>
           )}

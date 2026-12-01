@@ -34,7 +34,7 @@ export function HomeHeader({ firstName, people }: { firstName: string; people: S
                   <Avatar path={p.photo_path} name={p.display_name} size={56} />
                 </span>
                 <span className="w-full truncate text-xs font-medium">{p.display_name.split(" ")[0]}</span>
-                {p.city_slug && <span className="-mt-1 w-full truncate text-[11px] text-muted">{labelFor(CITIES, p.city_slug)}</span>}
+                {p.city_slug && <span className="-mt-1 w-full truncate text-xs text-muted">{labelFor(CITIES, p.city_slug)}</span>}
               </Link>
             ))}
           </div>

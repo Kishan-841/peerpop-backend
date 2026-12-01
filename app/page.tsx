@@ -168,7 +168,7 @@ function ProfileMock() {
         ].map(([n, l]) => (
           <div key={l}>
             <p className="text-lg font-semibold">{n}</p>
-            <p className="text-[11px] text-muted">{l}</p>
+            <p className="text-xs text-muted">{l}</p>
           </div>
         ))}
       </div>
@@ -203,7 +203,7 @@ function SearchMock() {
             <Peep who={t.who} size={160} className="h-auto w-full" />
             <div className="border-t-2 border-ink bg-card px-2.5 py-2">
               <p className="text-sm font-semibold">{t.name}</p>
-              <p className="text-[11px] text-muted">{t.meta}</p>
+              <p className="text-xs text-muted">{t.meta}</p>
             </div>
           </div>
         ))}

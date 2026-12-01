@@ -65,7 +65,7 @@ export function CreatorCard({ row, viewer }: { row: CreatorRow; viewer: Connecti
           </span>
         </span>
         {row.open_to_collab && (
-          <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-emerald-700 shadow-sm">Open to collab</span>
+          <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-emerald-700 shadow-sm">Open to collab</span>
         )}
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-3">

@@ -189,7 +189,7 @@ export function ChatThread({
                 >
                   <Ban size={14} aria-hidden />
                   {mine ? "You deleted this message" : "This message was deleted"}
-                  <span className="ml-1 text-[11px] whitespace-nowrap not-italic">
+                  <span className="ml-1 text-xs whitespace-nowrap not-italic">
                     {timeFormat.format(new Date(m.created_at))}
                   </span>
                 </div>
@@ -205,7 +205,7 @@ export function ChatThread({
                 >
                   <LinkedText text={m.body} />
                   <span
-                    className={`ml-2 inline-block text-[11px] ${mine ? "text-ink/60" : "text-muted"}`}
+                    className={`ml-2 inline-block text-xs ${mine ? "text-ink/60" : "text-muted"}`}
                   >
                     {timeFormat.format(new Date(m.created_at))}
                   </span>

@@ -46,7 +46,7 @@ export function PostCard({
             <Link href={`/creators/${post.author_handle}`} className="truncate font-bold hover:underline">
               {post.author_name}
             </Link>
-            {post.is_connection && <span className="chip-brand py-0.5 text-[11px]">Connection</span>}
+            {post.is_connection && <span className="chip-brand py-0.5 text-xs">Connection</span>}
           </p>
           <p className="truncate text-xs text-muted">
             {city && `${city} · `}
