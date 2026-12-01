@@ -314,20 +314,20 @@ export default function LandingPage() {
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1fr_1fr]">
           <div className="flex flex-col gap-6">
             <span className="-rotate-2 self-start rounded-full border-2 border-ink bg-pop-yellow px-3 py-1 text-[13px] font-bold shadow-[3px_3px_0_var(--ink)]">
-              Free for creators across India
+              Now live across India · free for creators
             </span>
             <h1 className="text-5xl leading-[1.02] font-semibold tracking-tight sm:text-7xl">
-              Ek reel.{" "}
+              Where creators find their{" "}
               <span className="relative inline-block">
                 <span className="animate-shimmer bg-[linear-gradient(90deg,var(--grad-1),var(--grad-2),var(--grad-3),var(--grad-2),var(--grad-1))] bg-[length:200%_auto] bg-clip-text text-transparent">
-                  Do audience.
+                  next collab
                 </span>
                 <Squiggle className="absolute -bottom-3 left-0 h-4 w-full text-pop-yellow" />
                 <Star className="absolute -top-4 -right-7 h-8 w-8 animate-spin-slow text-pop-pink" />
               </span>
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-muted">
-              Collab with a creator your size, and one reel reaches both audiences.
+              Peerpop is the network for Indian creators. Show your best work, prove your numbers, meet creators near you and team up on your next shoot.
             </p>
             <div className="relative flex flex-wrap items-center gap-3">
               <Link href="/login" className="btn-primary btn-lg transition hover:-rotate-2">
